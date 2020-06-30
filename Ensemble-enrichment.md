@@ -26,8 +26,7 @@ For any custom ensemble (such as an ensemble of spatially autocorrelated maps) y
 First, set `enrichmentParams.whatEnsemble = 'customEnsemble'`.
 You will then need to specify the `.mat` file containing these null phenotypes as, e.g., `enrichmentParams.dataFileSurrogate = myNullPhenotypes.mat`.
 This file should contain the matrix, `nullMaps`, in the form region x map.
-E.g., `nullMaps` would be a 100 x 1000 matrix for 1000 null phenotypes defined across 100 brain regions.
-
+E.g., `nullMaps` would be a 100 x 1000 matrix for 1000 null phenotypes defined across 100 brain regions (matching the 100 rows of the gene-expression data).
 
 Before proceeding to Step 2, check that `enrichmentParams` is looking sensible.
 
@@ -35,6 +34,8 @@ Before proceeding to Step 2, check that `enrichmentParams` is looking sensible.
 
 Using the parameters set in Step 1, you are then ready to compute null distributions for your category scores relative to the specified phenotype ensemble.
 The results of these null distributions are saved to the `.mat` file: `enrichmentParams.fileNameOut` (check this looks ok before running).
+
+You also need to set up the `geneDataStruct` so that this function can match genes to their expression data, which should be a Matlab structure containing two elements: `expressionMatrix` (a region x gene expression matrix) and `entrezIDs` (a vector of entrez IDs labeling the columns of the expression matrix, used to match genes to their category annotations).
 
 ```matlab
 ComputeAllCategoryNulls(geneDataStruct,enrichmentParams,[],true,true);
