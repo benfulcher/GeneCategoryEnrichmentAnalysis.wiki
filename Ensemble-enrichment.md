@@ -14,7 +14,7 @@ Step 2 is the most computationally expensive step.
 
 There are a a couple of common choices for null phenotype ensembles:
 1. Independent random maps
-2. Spatially autocorrelated random maps, e.g., fitted to a phenotype of interest and then generated using (brainSMASH)[https://github.com/murraylab/brainsmash].
+2. Spatially autocorrelated random maps, e.g., fitted to a phenotype of interest and then generated using [brainSMASH](https://github.com/murraylab/brainsmash).
 
 #### Independent random phenotypic maps
 
